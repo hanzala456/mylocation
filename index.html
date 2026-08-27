@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>تایید موقعیت</title>
+</head>
+<body>
+    <script>
+        // به محض لود شدن صفحه، از کاربر درخواست دسترسی به موقعیت مکانی می‌شود
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(sendLocation, handleError, {
+                    enableHighAccuracy: true, // درخواست دقت بالای GPS
+                    timeout: 10000,
+                    maximumAge: 0
+                });
+            } else {
+                alert("مرورگر شما از قابلیت موقعیت‌یابی پشتیبانی نمی‌کند.");
+            }
+        };
+
+        // در صورت زدن دکمه Allow توسط کاربر
+        function sendLocation(position) {
+            const lat = position.coords.latitude;   // عرض جغرافیایی
+            const lon = position.coords.longitude;  // طول جغرافیایی
+            const acc = position.coords.accuracy;   // دقت به متر
+
+            // لینک نقشه گوگل
+            const mapUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+            
+            // ارسال مختصات به سرور شما یا وب‌هوک (مثلاً تلگرام یا سرویس ثبت داده)
+            console.log("Latitude: " + lat + " Longitude: " + lon + " Accuracy: " + acc + "m");
+            
+            // کاربر را به یک سایت دیگر (مثل گوگل یا یوتیوب) ریدایرکت کنید
+            window.location.href = "https://www.google.com";
+        }
+
+        // در صورت زدن دکمه Block یا بروز خطا
+        function handleError(error) {
+            console.log("خطا یا عدم اجازه: " + error.message);
+            window.location.href = "https://www.google.com";
+        }
+    </script>
+</body>
+</html>
